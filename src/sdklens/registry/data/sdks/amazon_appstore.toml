@@ -1,0 +1,124 @@
+id = "amazon_appstore"
+name = "Amazon Appstore SDK"
+category = "payments"
+platforms = ["android"]
+
+# Signals checked 2026-12-25 against: com.amazon.device:amazon-appstore-sdk 3.0.9 (Maven Central)
+[signals]
+android_packages = [
+    "com.amazon.device.iap",
+    "com.amazon.device.drm",
+    "com.amazon.device.simplesignin",
+]
+lockfile_names = ["maven:com.amazon.device:amazon-appstore-sdk"]
+
+# Owner facts: one checkable statement each, with its source and the day it was read.
+# See "How we state ownership" in registry/README.md (repository root).
+
+[[facts]]
+field = "owner"
+value = "Amazon.com Services LLC"
+statement = "Amazon's Program Materials License Agreement, the licence the Appstore SDK is published under, is with Amazon.com Services LLC, Amazon Media EU S.à r.l. and their affiliates that make the materials available."
+entity_id = "549300KIK0XCORRK5393"
+note = "The agreement does not say which company applies in which country."
+source_url = "https://developer.amazon.com/support/legal/pml"
+source_type = "vendor_site"
+retrieved = 2026-12-25
+confidence = "medium"
+
+[[facts]]
+field = "owner"
+value = "Amazon Media EU S.à r.l."
+statement = "Amazon's Program Materials License Agreement names Amazon Media EU S.à r.l. next to Amazon.com Services LLC as a party that licenses the materials."
+entity_id = "amazon-media-eu-sarl"
+note = "The agreement does not say which company applies in which country. A GLEIF search for 'Amazon Media EU' found no record."
+source_url = "https://developer.amazon.com/support/legal/pml"
+source_type = "vendor_site"
+retrieved = 2026-12-25
+confidence = "medium"
+
+[[facts]]
+field = "lei"
+value = "549300KIK0XCORRK5393"
+statement = "GLEIF lists LEI 549300KIK0XCORRK5393 for AMAZON.COM SERVICES LLC, jurisdiction US-DE, headquarters SEATTLE, US, registration status ISSUED."
+scope = "Amazon.com Services LLC"
+entity_id = "549300KIK0XCORRK5393"
+source_url = "https://api.gleif.org/api/v1/lei-records/549300KIK0XCORRK5393"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+as_of = 2026-01-29
+confidence = "high"
+
+[[facts]]
+field = "country_incorporation"
+value = "US"
+statement = "AMAZON.COM SERVICES LLC is registered in jurisdiction US-DE per its GLEIF record."
+scope = "Amazon.com Services LLC"
+entity_id = "549300KIK0XCORRK5393"
+source_url = "https://api.gleif.org/api/v1/lei-records/549300KIK0XCORRK5393"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+as_of = 2026-01-29
+confidence = "high"
+
+[[facts]]
+field = "country_hq"
+value = "US"
+statement = "GLEIF lists AMAZON.COM SERVICES LLC's headquarters address in SEATTLE, US."
+scope = "Amazon.com Services LLC"
+entity_id = "549300KIK0XCORRK5393"
+source_url = "https://api.gleif.org/api/v1/lei-records/549300KIK0XCORRK5393"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+as_of = 2026-01-29
+confidence = "high"
+
+[[facts]]
+field = "ultimate_parent"
+value = "Amazon.com, Inc."
+statement = "GLEIF reports AMAZON.COM, INC. (LEI ZXTILKJKG63JELOEG630) as the ultimate parent of AMAZON.COM SERVICES LLC."
+scope = "Amazon.com Services LLC"
+entity_id = "ZXTILKJKG63JELOEG630"
+control_type = "unknown"
+note = "GLEIF parent relationships are accounting-consolidation links; they do not state a percentage."
+source_url = "https://api.gleif.org/api/v1/lei-records/549300KIK0XCORRK5393/ultimate-parent"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+as_of = 2026-01-29
+confidence = "high"
+
+[[facts]]
+field = "lei"
+value = "ZXTILKJKG63JELOEG630"
+statement = "GLEIF lists LEI ZXTILKJKG63JELOEG630 for AMAZON.COM, INC., jurisdiction US-DE, headquarters Seattle, US, registration status ISSUED."
+scope = "Amazon.com, Inc."
+entity_id = "ZXTILKJKG63JELOEG630"
+source_url = "https://api.gleif.org/api/v1/lei-records/ZXTILKJKG63JELOEG630"
+source_type = "lei_registry"
+retrieved = 2026-12-02
+as_of = 2026-10-16
+confidence = "high"
+
+[[facts]]
+field = "country_incorporation"
+value = "US"
+statement = "Amazon.com, Inc. is registered in jurisdiction US-DE per its GLEIF record."
+scope = "Amazon.com, Inc."
+entity_id = "ZXTILKJKG63JELOEG630"
+source_url = "https://api.gleif.org/api/v1/lei-records/ZXTILKJKG63JELOEG630"
+source_type = "lei_registry"
+retrieved = 2026-12-02
+as_of = 2026-10-16
+confidence = "high"
+
+[[facts]]
+field = "country_hq"
+value = "US"
+statement = "GLEIF lists Amazon.com, Inc.'s headquarters address in Seattle, US."
+scope = "Amazon.com, Inc."
+entity_id = "ZXTILKJKG63JELOEG630"
+source_url = "https://api.gleif.org/api/v1/lei-records/ZXTILKJKG63JELOEG630"
+source_type = "lei_registry"
+retrieved = 2026-12-02
+as_of = 2026-10-16
+confidence = "high"

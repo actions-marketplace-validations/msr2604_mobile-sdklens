@@ -3,9 +3,9 @@ name = "Intercom SDK"
 category = "other"
 platforms = ["android", "ios"]
 
-# Signals checked 2026-12-02 against: io.intercom.android:intercom-sdk-base 19.0.0 (Maven Central); pod Intercom 19.13.0
+# Signals checked 2026-12-02 against: io.intercom.android:intercom-sdk-base 19.0.0 (Maven Central); pod Intercom 19.13.0; 2026-12-25: com.intercom:twig 1.3.0 (Maven Central)
 [signals]
-android_packages = ["io.intercom.android.sdk"]
+android_packages = ["io.intercom.android.sdk", "com.intercom.twig"]
 ios_frameworks = ["Intercom"]
 lockfile_names = [
     "maven:io.intercom.android:intercom-sdk-base",

@@ -12,6 +12,19 @@ Three things are versioned separately:
 
 ## [Unreleased]
 
+Registry 2026.12.25 (268 SDKs, 2,049 facts).
+
+### Added
+
+- 14 SDKs, each with its owner read from a source: Amazon Appstore SDK, AWS SDK, Brightcove Player,
+  Button, Coralogix, Microsoft Authentication Library (MSAL), Prebid Mobile, PubNub, Samsung Pay,
+  Spotify, Sprig, Superwall, YubiKit and Zoom.
+
+### Fixed
+
+- More package names for seven SDKs, so newer or partial copies are found: RudderStack (the Kotlin
+  SDK), Facebook SDK, Apptentive, Unity Ads, Pangle, Zendesk and Intercom.
+
 ### Changed
 
 - Docs: the accuracy pages now say that 200 of the 254 SDKs have no test app (not 23), that the

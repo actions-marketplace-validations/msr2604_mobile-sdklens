@@ -1,0 +1,59 @@
+id = "samsung_pay"
+name = "Samsung Pay SDK"
+category = "payments"
+platforms = ["android"]
+
+# Signals read 2026-12-25 in Samsung's SDK guide (the SDK file itself needs a partner account):
+# https://developer.samsung.com/pay/native/sdk-overview.html
+[signals]
+android_packages = ["com.samsung.android.sdk.samsungpay"]
+android_manifest = ["spay_sdk_api_level"]
+
+# Owner facts: one checkable statement each, with its source and the day it was read.
+# See "How we state ownership" in registry/README.md (repository root).
+
+[[facts]]
+field = "owner"
+value = "Samsung Electronics Co., Ltd."
+statement = "The Samsung Pay Program, Site and Developer Agreement is between the partner company and Samsung Electronics Co., Ltd., with notices sent to Suwon, Korea."
+entity_id = "335800A16O7QD1TDQO62"
+source_url = "https://pay.samsung.com/developer/v2/pay-partner-terms?cc2=US&lang=en"
+source_type = "vendor_site"
+retrieved = 2026-12-25
+confidence = "medium"
+
+[[facts]]
+field = "lei"
+value = "335800A16O7QD1TDQO62"
+statement = "GLEIF lists LEI 335800A16O7QD1TDQO62 for SAMSUNG ELECTRONICS COMPANY LIMITED, jurisdiction KR, headquarters Suwon, KR, registration status ISSUED."
+scope = "Samsung Electronics Co., Ltd."
+entity_id = "335800A16O7QD1TDQO62"
+source_url = "https://api.gleif.org/api/v1/lei-records/335800A16O7QD1TDQO62"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+as_of = 2026-12-15
+confidence = "high"
+
+[[facts]]
+field = "country_incorporation"
+value = "KR"
+statement = "SAMSUNG ELECTRONICS COMPANY LIMITED is registered in jurisdiction KR per its GLEIF record."
+scope = "Samsung Electronics Co., Ltd."
+entity_id = "335800A16O7QD1TDQO62"
+source_url = "https://api.gleif.org/api/v1/lei-records/335800A16O7QD1TDQO62"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+as_of = 2026-12-15
+confidence = "high"
+
+[[facts]]
+field = "country_hq"
+value = "KR"
+statement = "GLEIF lists SAMSUNG ELECTRONICS COMPANY LIMITED's headquarters address in Suwon, KR."
+scope = "Samsung Electronics Co., Ltd."
+entity_id = "335800A16O7QD1TDQO62"
+source_url = "https://api.gleif.org/api/v1/lei-records/335800A16O7QD1TDQO62"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+as_of = 2026-12-15
+confidence = "high"

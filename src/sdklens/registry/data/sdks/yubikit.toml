@@ -1,0 +1,81 @@
+id = "yubikit"
+name = "YubiKit (Yubico)"
+category = "auth"
+platforms = ["android", "ios"]
+
+# Signals checked 2026-12-25 against: com.yubico.yubikit:android and :core 3.4.0 (Maven Central); pod YubiKit 4.4.0
+[signals]
+android_packages = ["com.yubico.yubikit"]
+android_manifest = [
+    "com.yubico.yubikit.android.ui.OtpActivity",
+    "com.yubico.yubikit.android.ui.YubiKeyPromptActivity",
+]
+ios_frameworks = ["YubiKit"]
+lockfile_names = [
+    "maven:com.yubico.yubikit:android",
+    "maven:com.yubico.yubikit:core",
+    "pod:YubiKit",
+]
+
+# Owner facts: one checkable statement each, with its source and the day it was read.
+# See "How we state ownership" in registry/README.md (repository root).
+
+[[facts]]
+field = "owner"
+value = "Yubico AB"
+statement = "Yubico's Privacy Notice is adopted by Yubico AB and covers the companies of the Yubico group, together called Yubico."
+entity_id = "549300I9RBIU9DW59H39"
+note = "The YubiKit source files carry the copyright line 'Yubico' without a company form."
+source_url = "https://www.yubico.com/support/terms-conditions/privacy-notice/"
+source_type = "vendor_site"
+retrieved = 2026-12-25
+confidence = "medium"
+
+[[facts]]
+field = "lei"
+value = "549300I9RBIU9DW59H39"
+statement = "GLEIF lists LEI 549300I9RBIU9DW59H39 for Yubico AB, jurisdiction SE, headquarters Stockholm, SE, registration status ISSUED."
+scope = "Yubico AB"
+entity_id = "549300I9RBIU9DW59H39"
+source_url = "https://api.gleif.org/api/v1/lei-records/549300I9RBIU9DW59H39"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+as_of = 2026-12-01
+confidence = "high"
+
+[[facts]]
+field = "country_incorporation"
+value = "SE"
+statement = "Yubico AB is registered in jurisdiction SE per its GLEIF record."
+scope = "Yubico AB"
+entity_id = "549300I9RBIU9DW59H39"
+source_url = "https://api.gleif.org/api/v1/lei-records/549300I9RBIU9DW59H39"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+as_of = 2026-12-01
+confidence = "high"
+
+[[facts]]
+field = "country_hq"
+value = "SE"
+statement = "GLEIF lists Yubico AB's headquarters address in Stockholm, SE."
+scope = "Yubico AB"
+entity_id = "549300I9RBIU9DW59H39"
+source_url = "https://api.gleif.org/api/v1/lei-records/549300I9RBIU9DW59H39"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+as_of = 2026-12-01
+confidence = "high"
+
+[[facts]]
+field = "ultimate_parent"
+value = "Yubico AB"
+statement = "GLEIF names no parent for Yubico AB: the company reports the exception NO_KNOWN_PERSON for its direct and ultimate parent."
+scope = "Yubico AB"
+entity_id = "549300I9RBIU9DW59H39"
+note = "A reporting exception is the company's own report to GLEIF; it is not proof that no company stands above it."
+source_url = "https://api.gleif.org/api/v1/lei-records/549300I9RBIU9DW59H39/ultimate-parent-reporting-exception"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+as_of = 2026-12-01
+confidence = "high"

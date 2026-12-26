@@ -11,6 +11,12 @@ android_packages = [
     "com.facebook.login",
     "com.facebook.share",
     "com.facebook.ads",
+    # 2026-12-25: facebook-core, -applinks, -bolts, -messenger, -gamingservices 19.1.0 (Maven Central)
+    "com.facebook.internal",
+    "com.facebook.applinks",
+    "com.facebook.bolts",
+    "com.facebook.messenger",
+    "com.facebook.gamingservices",
 ]
 # The provider and receivers are declared by facebook-core's own AndroidManifest.xml
 # (com.facebook.android:facebook-core 19.0.1 AAR) and stay in R8 builds, where the

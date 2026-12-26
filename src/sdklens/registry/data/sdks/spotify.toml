@@ -1,0 +1,114 @@
+id = "spotify"
+name = "Spotify SDK (iOS, Android Auth)"
+category = "other"
+platforms = ["android", "ios"]
+
+# Signals checked 2026-12-25 against: com.spotify.android:auth 5.0.0 (Maven Central);
+# SpotifyiOS.xcframework in github.com/spotify/ios-sdk
+[signals]
+android_packages = ["com.spotify.sdk.android"]
+ios_frameworks = ["SpotifyiOS"]
+lockfile_names = ["maven:com.spotify.android:auth"]
+
+# Owner facts: one checkable statement each, with its source and the day it was read.
+# See "How we state ownership" in registry/README.md (repository root).
+
+[[facts]]
+field = "owner"
+value = "Spotify AB"
+statement = "Spotify's Developer Terms are between the developer and Spotify AB, of Regeringsgatan 19, Stockholm, Sweden."
+entity_id = "5493004INDUJX1TDHI57"
+note = "The terms print the company number as 556703-7495; the GLEIF record gives 556703-7485."
+source_url = "https://developer.spotify.com/terms"
+source_type = "vendor_site"
+retrieved = 2026-12-25
+confidence = "medium"
+
+[[facts]]
+field = "lei"
+value = "5493004INDUJX1TDHI57"
+statement = "GLEIF lists LEI 5493004INDUJX1TDHI57 for Spotify AB, jurisdiction SE, headquarters Stockholm, SE, registration status ISSUED."
+scope = "Spotify AB"
+entity_id = "5493004INDUJX1TDHI57"
+source_url = "https://api.gleif.org/api/v1/lei-records/5493004INDUJX1TDHI57"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+as_of = 2026-02-12
+confidence = "high"
+
+[[facts]]
+field = "country_incorporation"
+value = "SE"
+statement = "Spotify AB is registered in jurisdiction SE per its GLEIF record."
+scope = "Spotify AB"
+entity_id = "5493004INDUJX1TDHI57"
+source_url = "https://api.gleif.org/api/v1/lei-records/5493004INDUJX1TDHI57"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+as_of = 2026-02-12
+confidence = "high"
+
+[[facts]]
+field = "country_hq"
+value = "SE"
+statement = "GLEIF lists Spotify AB's headquarters address in Stockholm, SE."
+scope = "Spotify AB"
+entity_id = "5493004INDUJX1TDHI57"
+source_url = "https://api.gleif.org/api/v1/lei-records/5493004INDUJX1TDHI57"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+as_of = 2026-02-12
+confidence = "high"
+
+[[facts]]
+field = "parent"
+value = "Spotify Technology S.A."
+statement = "GLEIF reports SPOTIFY TECHNOLOGY S.A. (LEI 549300B4X0JHWV0DTD60) as the direct parent of Spotify AB."
+scope = "Spotify AB"
+entity_id = "549300B4X0JHWV0DTD60"
+control_type = "unknown"
+note = "GLEIF parent relationships are accounting-consolidation links; they do not state a percentage."
+source_url = "https://api.gleif.org/api/v1/lei-records/5493004INDUJX1TDHI57/direct-parent"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+as_of = 2026-02-12
+confidence = "high"
+
+[[facts]]
+field = "ultimate_parent"
+value = "Spotify Technology S.A."
+statement = "Spotify Technology S.A.'s Form 20-F for the year ended 2025-12-31 lists Spotify AB, incorporated in Sweden, as a principal subsidiary with 100% of voting rights and shares held directly or indirectly."
+scope = "Spotify AB"
+entity_id = "549300B4X0JHWV0DTD60"
+control_type = "equity"
+note = "Spotify Technology S.A. files its own 20-F as a registrant listed on the New York Stock Exchange (SPOT) and names no parent company."
+source_url = "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm"
+source_type = "official_filing"
+retrieved = 2026-12-25
+as_of = 2025-12-31
+confidence = "high"
+
+[[facts]]
+field = "country_incorporation"
+value = "LU"
+statement = "Spotify Technology S.A.'s Form 20-F for the year ended 2025-12-31 gives its jurisdiction of incorporation as the Grand Duchy of Luxembourg."
+scope = "Spotify Technology S.A."
+entity_id = "549300B4X0JHWV0DTD60"
+source_url = "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm"
+source_type = "official_filing"
+retrieved = 2026-12-25
+as_of = 2025-12-31
+confidence = "high"
+
+[[facts]]
+field = "country_hq"
+value = "LU"
+statement = "Spotify Technology S.A.'s Form 20-F for the year ended 2025-12-31 gives its principal executive offices at 33 Boulevard Prince Henri, Luxembourg."
+scope = "Spotify Technology S.A."
+entity_id = "549300B4X0JHWV0DTD60"
+note = "Its GLEIF record, last updated 2023-08-02 and lapsed, gives a Stockholm address."
+source_url = "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm"
+source_type = "official_filing"
+retrieved = 2026-12-25
+as_of = 2025-12-31
+confidence = "high"

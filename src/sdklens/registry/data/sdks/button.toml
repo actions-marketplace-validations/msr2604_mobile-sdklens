@@ -1,0 +1,42 @@
+id = "button"
+name = "Button SDK"
+category = "attribution"
+platforms = ["android", "ios"]
+
+# Signals checked 2026-12-25 against: com.usebutton:android-sdk 7.2.0 and com.usebutton.merchant:button-merchant
+# 1.7.0 (Maven Central); pod ButtonMerchant 1.7.2. The framework of pod Button 6.35.0 is named
+# 'Button', too common a word to use as a signal.
+[signals]
+android_packages = ["com.usebutton.sdk", "com.usebutton.merchant"]
+ios_frameworks = ["ButtonMerchant"]
+lockfile_names = [
+    "maven:com.usebutton:android-sdk",
+    "maven:com.usebutton.merchant:button-merchant",
+    "pod:Button",
+    "pod:ButtonMerchant",
+]
+
+# Owner facts: one checkable statement each, with its source and the day it was read.
+# See "How we state ownership" in registry/README.md (repository root).
+
+[[facts]]
+field = "owner"
+value = "Button, Inc."
+statement = "Button's Terms of Service say 'Button' refers to Button, Inc., a Delaware corporation."
+entity_id = "button-inc-us"
+note = "GLEIF has a Button Inc. in Ontario, Canada (LEI 549300VKTNH80YY4GL94) and a Button Parent, Inc. in Delaware. Nothing read links either to this company."
+source_url = "https://www.usebutton.com/support/terms-of-service"
+source_type = "vendor_site"
+retrieved = 2026-12-25
+confidence = "medium"
+
+[[facts]]
+field = "country_incorporation"
+value = "US"
+statement = "Button's Terms of Service call Button, Inc. a Delaware corporation."
+scope = "Button, Inc."
+entity_id = "button-inc-us"
+source_url = "https://www.usebutton.com/support/terms-of-service"
+source_type = "vendor_site"
+retrieved = 2026-12-25
+confidence = "medium"
