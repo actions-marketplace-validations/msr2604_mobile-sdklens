@@ -1,0 +1,45 @@
+id = "chartbeat"
+name = "Chartbeat"
+category = "analytics"
+platforms = ["ios"]
+
+# Signals checked 2026-12-28 against: pod Chartbeat 1.5.19 (Chartbeat.xcframework). No public Android library was found, so the
+# Android package is not a signal.
+[signals]
+ios_frameworks = ["Chartbeat"]
+lockfile_names = ["pod:Chartbeat"]
+
+# Owner facts: one checkable statement each, with its source and the day it was read.
+# See "How we state ownership" in registry/README.md (repository root).
+
+[[facts]]
+field = "owner"
+value = "Chartbeat, Inc."
+statement = "Chartbeat's Privacy Policy describes how Chartbeat, Inc. and its affiliates handle personal data."
+entity_id = "chartbeat-inc"
+source_url = "https://chartbeat.com/privacy/"
+source_type = "vendor_site"
+retrieved = 2026-12-28
+confidence = "medium"
+
+[[facts]]
+field = "country_hq"
+value = "US"
+statement = "Chartbeat's Privacy Policy gives the postal address of Chartbeat, Inc. as 701 Tillery Street, Austin, Texas."
+scope = "Chartbeat, Inc."
+entity_id = "chartbeat-inc"
+source_url = "https://chartbeat.com/privacy/"
+source_type = "vendor_site"
+retrieved = 2026-12-28
+confidence = "medium"
+
+[[facts]]
+field = "lei"
+value = "not found"
+statement = "A GLEIF search for the legal name 'Chartbeat' on 2026-12-28 returned no record for Chartbeat, Inc."
+scope = "Chartbeat, Inc."
+entity_id = "chartbeat-inc"
+source_url = "https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Chartbeat"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+confidence = "medium"

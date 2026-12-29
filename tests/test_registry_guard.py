@@ -172,7 +172,8 @@ def test_ios_app_with_only_common_libraries_has_no_findings(
     assert _findings(capsys, write_ipa(tmp_path / "plain.ipa", files)) == []
 
 
-# Packages read on 2026-12-25 in the vendors' published libraries (Samsung Pay: in its SDK guide).
+# Packages read on 2026-12-25 and 2026-12-28 in the vendors' published libraries (Samsung Pay: in
+# its SDK guide).
 # The class at the end of each name is only an example. Each must be found under its own SDK, not
 # under a neighbour with a shorter prefix.
 PUBLISHED_CLASSES = [
@@ -203,6 +204,15 @@ PUBLISHED_CLASSES = [
     ("rudderstack", "com.rudderstack.sdk.kotlin.android.Analytics"),
     ("unity_ads", "gatewayprotocol.v1.AdRequestOuterClass"),
     ("zendesk", "com.zendesk.logger.Logger"),
+    ("authsignal", "com.authsignal.Authsignal"),
+    ("crossmint", "com.crossmint.kotlin.Crossmint"),
+    ("knot", "com.knotapi.knot.ui.activities.KnotActivity"),
+    ("lokalise", "com.lokalise.sdk.Lokalise"),
+    ("nielsen", "com.nielsen.app.sdk.AppSdk"),
+    ("ping_identity", "com.pingidentity.pingidsdkv2.PingOne"),
+    ("ping_identity", "com.pingidentity.signalssdk.sdk.PingOneSignalsContentProvider"),
+    ("transmit_security", "com.transmit.authentication.webauthn.TSOverlayActivity"),
+    ("transmit_security", "com.transmit.idosdk.network.Client"),
 ]
 
 

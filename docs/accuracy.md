@@ -35,7 +35,7 @@ slower and against the code. [What happened](accuracy-details.md#real-store-apps
 
 - **Missed SDKs in real apps.** People must take apps apart to find them.
 - **The test apps were built from the same SDK files the registry was written from**, and they
-  are tiny. 214 of the 268 SDKs have no test app.
+  are tiny. 222 of the 276 SDKs have no test app.
 - **Owner facts have no careful second review yet.** Open a fact's source before you rely on it.
 
 ## What we see on real apps

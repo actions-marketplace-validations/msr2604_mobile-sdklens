@@ -1,0 +1,46 @@
+id = "knot"
+name = "Knot (KnotAPI)"
+category = "payments"
+platforms = ["android", "ios"]
+
+# Signals checked 2026-12-28 against: com.knotapi.knot:knotapi-android-sdk 3.1.3 (Maven Central); pod KnotAPI 2.1.4
+[signals]
+android_packages = ["com.knotapi.knot"]
+ios_frameworks = ["KnotAPI"]
+lockfile_names = ["maven:com.knotapi.knot:knotapi-android-sdk", "pod:KnotAPI"]
+
+# Owner facts: one checkable statement each, with its source and the day it was read.
+# See "How we state ownership" in registry/README.md (repository root).
+
+[[facts]]
+field = "owner"
+value = "MyCard Inc."
+statement = "Knot's Terms of Service are an agreement with MyCard Inc., which they call 'MyCard' or 'Knot'."
+entity_id = "mycard-inc-knot"
+note = "The terms do not say where MyCard Inc. is registered, so no country of incorporation is recorded."
+source_url = "https://www.knotapi.com/terms/"
+source_type = "vendor_site"
+retrieved = 2026-12-28
+confidence = "medium"
+
+[[facts]]
+field = "country_hq"
+value = "US"
+statement = "Knot's Terms of Service give the postal address of MyCard Inc. DBA Knot as 36 E 20th St, Floor 4, New York, NY 10003."
+scope = "MyCard Inc."
+entity_id = "mycard-inc-knot"
+source_url = "https://www.knotapi.com/terms/"
+source_type = "vendor_site"
+retrieved = 2026-12-28
+confidence = "medium"
+
+[[facts]]
+field = "lei"
+value = "not found"
+statement = "A GLEIF search for the legal name 'MyCard Inc' on 2026-12-28 returned no record for MyCard Inc."
+scope = "MyCard Inc."
+entity_id = "mycard-inc-knot"
+source_url = "https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=MyCard%20Inc"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+confidence = "medium"
