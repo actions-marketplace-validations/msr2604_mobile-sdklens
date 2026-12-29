@@ -74,7 +74,7 @@ confidence = "medium"
 [[facts]]
 field = "lei"
 value = "2549008P9XSJQHGQ9S27"
-statement = "GLEIF lists LEI 2549008P9XSJQHGQ9S27 for Zeta Global Holdings Corp., jurisdiction US-DE, headquarters New York, US, registration status ISSUED."
+statement = "GLEIF lists LEI 2549008P9XSJQHGQ9S27 for Zeta Global Holdings Corp., jurisdiction US-DE, headquarters New York, US, registration status LAPSED."
 scope = "Zeta Global Holdings Corp."
 entity_id = "2549008P9XSJQHGQ9S27"
 source_url = "https://api.gleif.org/api/v1/lei-records/2549008P9XSJQHGQ9S27"
