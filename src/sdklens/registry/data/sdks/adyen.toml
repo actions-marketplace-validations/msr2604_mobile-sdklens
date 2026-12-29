@@ -65,3 +65,15 @@ source_type = "lei_registry"
 retrieved = 2026-12-02
 as_of = 2026-05-15
 confidence = "high"
+
+[[facts]]
+field = "ultimate_parent"
+value = "Adyen N.V."
+statement = "Adyen N.V.'s annual report for 2025 says its shares are traded on Euronext Amsterdam and names no parent company."
+entity_id = "724500973ODKK3IFQ447"
+note = "A listed company that files its own annual report and names no parent is its own top company (registry/ownership-rules.md). Read from the copy filed with the German Bundestag's lobby register."
+source_url = "https://www.lobbyregister.bundestag.de/media/a2/c7/860214/Annual-Report-and-Consolidated-Financial-Statements_compressed.pdf"
+source_type = "official_filing"
+retrieved = 2026-12-28
+as_of = 2025-12-31
+confidence = "high"

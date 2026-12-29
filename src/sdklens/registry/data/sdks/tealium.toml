@@ -58,3 +58,51 @@ source_type = "lei_registry"
 retrieved = 2026-12-02
 as_of = 2026-06-03
 confidence = "high"
+
+[[facts]]
+field = "parent"
+value = "Zeta Global Holdings Corp."
+statement = "Zeta Global (NYSE: ZETA) announced on 8 December 2026 that it has completed its acquisition of Tealium."
+scope = "Tealium Inc."
+entity_id = "2549008P9XSJQHGQ9S27"
+source_url = "https://s25.q4cdn.com/525061491/files/doc_news/Zeta-Global-Completes-Acquisition-of-Tealium-2026.pdf"
+source_type = "vendor_site"
+retrieved = 2026-12-28
+as_of = 2026-12-08
+confidence = "medium"
+
+[[facts]]
+field = "lei"
+value = "2549008P9XSJQHGQ9S27"
+statement = "GLEIF lists LEI 2549008P9XSJQHGQ9S27 for Zeta Global Holdings Corp., jurisdiction US-DE, headquarters New York, US, registration status ISSUED."
+scope = "Zeta Global Holdings Corp."
+entity_id = "2549008P9XSJQHGQ9S27"
+source_url = "https://api.gleif.org/api/v1/lei-records/2549008P9XSJQHGQ9S27"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2025-03-21
+confidence = "high"
+
+[[facts]]
+field = "country_incorporation"
+value = "US"
+statement = "Zeta Global Holdings Corp. is registered in jurisdiction US-DE per its GLEIF record."
+scope = "Zeta Global Holdings Corp."
+entity_id = "2549008P9XSJQHGQ9S27"
+source_url = "https://api.gleif.org/api/v1/lei-records/2549008P9XSJQHGQ9S27"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2025-03-21
+confidence = "high"
+
+[[facts]]
+field = "country_hq"
+value = "US"
+statement = "GLEIF lists Zeta Global Holdings Corp.'s headquarters address in New York, US."
+scope = "Zeta Global Holdings Corp."
+entity_id = "2549008P9XSJQHGQ9S27"
+source_url = "https://api.gleif.org/api/v1/lei-records/2549008P9XSJQHGQ9S27"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2025-03-21
+confidence = "high"

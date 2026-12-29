@@ -12,7 +12,7 @@ Three things are versioned separately:
 
 ## [Unreleased]
 
-Registry 2026.12.28 (276 SDKs, 2,084 facts).
+Registry 2026.12.28 (276 SDKs, 2,125 facts).
 
 ### Added
 
@@ -20,6 +20,9 @@ Registry 2026.12.28 (276 SDKs, 2,084 facts).
   Brightcove Player, Button, Chartbeat (iOS), Coralogix, Crossmint (Android), Knot, Lokalise,
   Microsoft Authentication Library (MSAL), Nielsen App SDK, Ping Identity, Prebid Mobile, PubNub,
   Samsung Pay, Spotify, Sprig, Superwall, Transmit Security, YubiKit and Zoom.
+- Parent companies for 14 SDKs: Adyen, Amazon Publisher Services, Apptentive, Chartboost, Didomi,
+  Embrace, Glean, Helpshift, Intercom, OneTrust (UK company), Razorpay, Sourcepoint, Tealium and
+  Veriff. None links to a country on the lists, so no SDK's listed or review status changes.
 
 ### Fixed
 

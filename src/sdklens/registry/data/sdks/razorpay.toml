@@ -107,3 +107,27 @@ source_type = "lei_registry"
 retrieved = 2026-12-02
 as_of = 2026-07-07
 confidence = "high"
+
+[[facts]]
+field = "parent"
+value = "Razorpay Software Limited"
+statement = "Razorpay Software Limited's updated draft prospectus of 2 December 2026 says it holds 100.00% of the equity shares of Razorpay Payments Private Limited."
+scope = "Razorpay Payments Private Limited"
+entity_id = "335800MPTXBI8YNP7245"
+source_url = "https://razorpay.com/investor-relations/documents/Razorpay_UDRHP_I.pdf"
+source_type = "official_filing"
+retrieved = 2026-12-28
+as_of = 2026-12-02
+confidence = "high"
+
+[[facts]]
+field = "ultimate_parent"
+value = "Razorpay Software Limited"
+statement = "Razorpay Software Limited's updated draft prospectus of 2 December 2026 says the company does not have any holding company."
+scope = "Razorpay Payments Private Limited"
+entity_id = "335800MPTXBI8YNP7245"
+source_url = "https://razorpay.com/investor-relations/documents/Razorpay_UDRHP_I.pdf"
+source_type = "official_filing"
+retrieved = 2026-12-28
+as_of = 2026-12-02
+confidence = "high"

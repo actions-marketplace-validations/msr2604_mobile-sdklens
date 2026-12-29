@@ -86,3 +86,65 @@ source_type = "lei_registry"
 retrieved = 2026-12-09
 as_of = 2026-10-27
 confidence = "high"
+
+[[facts]]
+field = "ultimate_parent"
+value = "Salesforce, Inc."
+statement = "Salesforce announced on September 10, 2026 that it had completed its acquisition of Fin, formerly Intercom."
+scope = "Intercom, Inc."
+entity_id = "RCGZFPDMRW58VJ54VR07"
+note = "The announcement names the business, not each legal company. GLEIF still shows NO_LEI for the Irish company's direct parent."
+source_url = "https://www.salesforce.com/news/press-releases/2026/09/10/salesforce-completes-acquisition-of-fin/"
+source_type = "vendor_site"
+retrieved = 2026-12-28
+as_of = 2026-09-10
+confidence = "medium"
+
+[[facts]]
+field = "ultimate_parent"
+value = "Salesforce, Inc."
+statement = "Salesforce announced on September 10, 2026 that it had completed its acquisition of Fin, formerly Intercom."
+scope = "Intercom R&D Unlimited Company"
+entity_id = "RCGZFPDMRW58VJ54VR07"
+note = "The announcement names the business, not each legal company. GLEIF still shows NO_LEI for the Irish company's direct parent."
+source_url = "https://www.salesforce.com/news/press-releases/2026/09/10/salesforce-completes-acquisition-of-fin/"
+source_type = "vendor_site"
+retrieved = 2026-12-28
+as_of = 2026-09-10
+confidence = "medium"
+
+[[facts]]
+field = "lei"
+value = "RCGZFPDMRW58VJ54VR07"
+statement = "GLEIF lists LEI RCGZFPDMRW58VJ54VR07 for Salesforce, Inc., jurisdiction US-DE, headquarters San Francisco, US, registration status ISSUED."
+scope = "Salesforce, Inc."
+entity_id = "RCGZFPDMRW58VJ54VR07"
+source_url = "https://api.gleif.org/api/v1/lei-records/RCGZFPDMRW58VJ54VR07"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2026-10-26
+confidence = "high"
+
+[[facts]]
+field = "country_incorporation"
+value = "US"
+statement = "Salesforce, Inc. is registered in jurisdiction US-DE per its GLEIF record."
+scope = "Salesforce, Inc."
+entity_id = "RCGZFPDMRW58VJ54VR07"
+source_url = "https://api.gleif.org/api/v1/lei-records/RCGZFPDMRW58VJ54VR07"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2026-10-26
+confidence = "high"
+
+[[facts]]
+field = "country_hq"
+value = "US"
+statement = "GLEIF lists Salesforce, Inc.'s headquarters address in San Francisco, US."
+scope = "Salesforce, Inc."
+entity_id = "RCGZFPDMRW58VJ54VR07"
+source_url = "https://api.gleif.org/api/v1/lei-records/RCGZFPDMRW58VJ54VR07"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2026-10-26
+confidence = "high"
