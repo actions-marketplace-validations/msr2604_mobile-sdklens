@@ -1,0 +1,82 @@
+id = "ping_identity"
+name = "Ping Identity (PingOne MFA, PingOne Protect)"
+category = "auth"
+platforms = ["android", "ios"]
+
+# Signals checked 2026-12-28 against: com.pingidentity.pingonemfa:android-sdk 2.4.2 and
+# com.pingidentity.signals:android-sdk 5.4.1 (Maven Central); pods PingOneSDK 1.10.1 and PingOneSignals 5.4.0
+[signals]
+android_packages = [
+    "com.pingidentity.pingonemfa",
+    "com.pingidentity.pingidsdkv2",
+    "com.pingidentity.signalssdk",
+]
+ios_frameworks = ["PingOneSDK", "PingOneSignals"]
+lockfile_names = [
+    "maven:com.pingidentity.pingonemfa:android-sdk",
+    "maven:com.pingidentity.signals:android-sdk",
+    "pod:PingOneSDK",
+    "pod:PingOneSignals",
+]
+
+# Owner facts: one checkable statement each, with its source and the day it was read.
+# See "How we state ownership" in registry/README.md (repository root).
+
+[[facts]]
+field = "owner"
+value = "Ping Identity Corporation"
+statement = "The PingOne mobile SDK license calls Ping Identity Corporation 'Ping' and says 'The SDK is owned by Ping and licensed, not sold, to you.'"
+entity_id = "254900DJEBSADAC6R313"
+source_url = "https://raw.githubusercontent.com/pingidentity/pingone-mobile-sdk-android/master/LICENSE_SDK.md"
+source_type = "vendor_site"
+retrieved = 2026-12-28
+confidence = "medium"
+
+[[facts]]
+field = "lei"
+value = "254900DJEBSADAC6R313"
+statement = "GLEIF lists LEI 254900DJEBSADAC6R313 for PING IDENTITY CORPORATION, jurisdiction US-DE, headquarters Denver, US, registration status ISSUED."
+scope = "Ping Identity Corporation"
+entity_id = "254900DJEBSADAC6R313"
+source_url = "https://api.gleif.org/api/v1/lei-records/254900DJEBSADAC6R313"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2026-02-22
+confidence = "high"
+
+[[facts]]
+field = "country_incorporation"
+value = "US"
+statement = "PING IDENTITY CORPORATION is registered in jurisdiction US-DE per its GLEIF record."
+scope = "Ping Identity Corporation"
+entity_id = "254900DJEBSADAC6R313"
+source_url = "https://api.gleif.org/api/v1/lei-records/254900DJEBSADAC6R313"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2026-02-22
+confidence = "high"
+
+[[facts]]
+field = "country_hq"
+value = "US"
+statement = "GLEIF lists PING IDENTITY CORPORATION's headquarters address in Denver, US."
+scope = "Ping Identity Corporation"
+entity_id = "254900DJEBSADAC6R313"
+source_url = "https://api.gleif.org/api/v1/lei-records/254900DJEBSADAC6R313"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2026-02-22
+confidence = "high"
+
+[[facts]]
+field = "ultimate_parent"
+value = "Ping Identity Corporation"
+statement = "GLEIF names no parent for PING IDENTITY CORPORATION: the company reports the exception NATURAL_PERSONS for its direct and ultimate parent."
+scope = "Ping Identity Corporation"
+entity_id = "254900DJEBSADAC6R313"
+note = "A reporting exception is the company's own report to GLEIF; it is not proof that no company stands above it."
+source_url = "https://api.gleif.org/api/v1/lei-records/254900DJEBSADAC6R313/ultimate-parent-reporting-exception"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2026-02-22
+confidence = "high"

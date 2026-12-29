@@ -1,0 +1,49 @@
+id = "transmit_security"
+name = "Transmit Security (Mosaic)"
+category = "auth"
+platforms = ["android", "ios"]
+
+# Signals checked 2026-12-28 against: com.ts.sdk:accountprotection 3.0.10, authentication 1.0.34,
+# identityverification 1.3.7 and identityorchestration 1.0.36 (the vendor's Maven repository); pods AccountProtection 3.0.9
+# and TSCoreSDK 2.0.0. The framework 'AccountProtection' has a common name, so only the pod name is used.
+[signals]
+android_packages = [
+    "com.transmit.accountprotection",
+    "com.transmit.authentication",
+    "com.transmit.identityverification",
+    "com.transmit.idosdk",
+]
+ios_frameworks = ["TSCoreSDK"]
+lockfile_names = [
+    "maven:com.ts.sdk:accountprotection",
+    "maven:com.ts.sdk:authentication",
+    "maven:com.ts.sdk:identityverification",
+    "maven:com.ts.sdk:identityorchestration",
+    "pod:AccountProtection",
+    "pod:TSCoreSDK",
+]
+
+# Owner facts: one checkable statement each, with its source and the day it was read.
+# See "How we state ownership" in registry/README.md (repository root).
+
+[[facts]]
+field = "owner"
+value = "Transmit Security Ltd."
+statement = "The AccountProtection podspec names Transmit Security LTD. as the author of the SDK."
+entity_id = "transmit-security-ltd"
+note = "GLEIF lists TRANSMIT SECURITY, INC. in Delaware (LEI 984500C1F39E78705D57). Nothing read says how the two companies are related, so none of its facts are used here."
+source_url = "https://cdn.cocoapods.org/Specs/6/c/9/AccountProtection/3.0.9/AccountProtection.podspec.json"
+source_type = "vendor_site"
+retrieved = 2026-12-28
+confidence = "medium"
+
+[[facts]]
+field = "lei"
+value = "not found"
+statement = "A GLEIF search for the legal name 'Transmit Security Ltd' on 2026-12-28 returned no record for Transmit Security Ltd."
+scope = "Transmit Security Ltd."
+entity_id = "transmit-security-ltd"
+source_url = "https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Transmit%20Security%20Ltd"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+confidence = "medium"

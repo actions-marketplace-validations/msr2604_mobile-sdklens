@@ -17,7 +17,7 @@ the reasons behind the design, see the [design notes](design.md).
   lists) and `kids` (ad and tracking SDKs, child-related settings, age-signal APIs).
 - **Output:** JSON with a versioned schema, Markdown, SARIF 2.1.0 and a CycloneDX 1.6 SBOM; a
   GitHub Action; `sdklens diff` between two scans; `sdklens registry show`.
-- **Registry:** 268 SDKs, each fact with a source, a source type, a date and a confidence
+- **Registry:** 276 SDKs, each fact with a source, a source type, a date and a confidence
   level; a validator that runs in CI.
 - **Accuracy:** measured on synthetic APKs with and without R8, F-Droid apps and iOS bundles
   ([accuracy.md](accuracy.md)).

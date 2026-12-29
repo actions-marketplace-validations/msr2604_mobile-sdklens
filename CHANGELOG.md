@@ -12,13 +12,14 @@ Three things are versioned separately:
 
 ## [Unreleased]
 
-Registry 2026.12.25 (268 SDKs, 2,049 facts).
+Registry 2026.12.28 (276 SDKs, 2,084 facts).
 
 ### Added
 
-- 14 SDKs, each with its owner read from a source: Amazon Appstore SDK, AWS SDK, Brightcove Player,
-  Button, Coralogix, Microsoft Authentication Library (MSAL), Prebid Mobile, PubNub, Samsung Pay,
-  Spotify, Sprig, Superwall, YubiKit and Zoom.
+- 22 SDKs, each with its owner read from a source: Amazon Appstore SDK, Authsignal, AWS SDK,
+  Brightcove Player, Button, Chartbeat (iOS), Coralogix, Crossmint (Android), Knot, Lokalise,
+  Microsoft Authentication Library (MSAL), Nielsen App SDK, Ping Identity, Prebid Mobile, PubNub,
+  Samsung Pay, Spotify, Sprig, Superwall, Transmit Security, YubiKit and Zoom.
 
 ### Fixed
 
