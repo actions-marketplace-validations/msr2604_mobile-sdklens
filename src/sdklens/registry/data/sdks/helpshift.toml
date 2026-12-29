@@ -48,3 +48,87 @@ source_type = "official_filing"
 retrieved = 2026-12-04
 as_of = 2023-12-31
 confidence = "high"
+
+[[facts]]
+field = "parent"
+value = "Keywords Studios Limited"
+statement = "Keywords Studios plc's Annual Report 2023 lists Helpshift Inc as a 100% subsidiary at 31 December 2023; Companies House shows the plc is now named Keywords Studios Limited (08548351)."
+scope = "Helpshift, Inc."
+entity_id = "2138007VR9ZYCWS7VE12"
+source_url = "https://www.keywordsstudios.com/download/file/SjN0Tlo4Z3NMNXRXUkt1RG1ndlcxUT09/Annual-Report-2023"
+source_type = "official_filing"
+retrieved = 2026-12-28
+as_of = 2023-12-31
+confidence = "medium"
+
+[[facts]]
+field = "country_incorporation"
+value = "GB"
+statement = "Companies House lists Keywords Studios Limited (08548351) as a private limited company in England."
+scope = "Keywords Studios Limited"
+entity_id = "2138007VR9ZYCWS7VE12"
+source_url = "https://find-and-update.company-information.service.gov.uk/company/08548351"
+source_type = "government"
+retrieved = 2026-12-28
+confidence = "high"
+
+[[facts]]
+field = "country_hq"
+value = "GB"
+statement = "GLEIF lists Keywords Studios Limited's headquarters address in London, GB."
+scope = "Keywords Studios Limited"
+entity_id = "2138007VR9ZYCWS7VE12"
+source_url = "https://api.gleif.org/api/v1/lei-records/2138007VR9ZYCWS7VE12"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2026-10-26
+confidence = "high"
+
+[[facts]]
+field = "ultimate_parent"
+value = "EQT AB"
+statement = "The Finnish competition authority's decision of 23 August 2024 says Houting UK Limited is indirectly wholly owned by EQT AB, which has ultimate control."
+scope = "Helpshift, Inc."
+entity_id = "213800U7P9GOIRKCTB34"
+note = "Companies House lists Houting UK Limited as holding 75% or more of Keywords Studios Limited, under Houting Midco Limited and Houting Topco UK Limited. The decision was made before the purchase closed. GLEIF's NO_KNOWN_PERSON for Keywords Studios Limited does not match this chain."
+source_url = "https://www.kkv.fi/uploads/sites/2/r-2024-10-0873.pdf"
+source_type = "government"
+retrieved = 2026-12-28
+as_of = 2024-08-23
+confidence = "medium"
+
+[[facts]]
+field = "lei"
+value = "213800U7P9GOIRKCTB34"
+statement = "GLEIF lists LEI 213800U7P9GOIRKCTB34 for EQT AB, jurisdiction SE, headquarters Stockholm, SE, registration status ISSUED."
+scope = "EQT AB"
+entity_id = "213800U7P9GOIRKCTB34"
+source_url = "https://api.gleif.org/api/v1/lei-records/213800U7P9GOIRKCTB34"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2026-10-28
+confidence = "high"
+
+[[facts]]
+field = "country_incorporation"
+value = "SE"
+statement = "EQT AB is registered in jurisdiction SE per its GLEIF record."
+scope = "EQT AB"
+entity_id = "213800U7P9GOIRKCTB34"
+source_url = "https://api.gleif.org/api/v1/lei-records/213800U7P9GOIRKCTB34"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2026-10-28
+confidence = "high"
+
+[[facts]]
+field = "country_hq"
+value = "SE"
+statement = "GLEIF lists EQT AB's headquarters address in Stockholm, SE."
+scope = "EQT AB"
+entity_id = "213800U7P9GOIRKCTB34"
+source_url = "https://api.gleif.org/api/v1/lei-records/213800U7P9GOIRKCTB34"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2026-10-28
+confidence = "high"

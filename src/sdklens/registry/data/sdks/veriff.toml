@@ -71,3 +71,51 @@ source_type = "lei_registry"
 retrieved = 2026-12-02
 as_of = 2026-05-24
 confidence = "high"
+
+[[facts]]
+field = "parent"
+value = "Veriff Inc"
+statement = "The Estonian business register shows VERIFF INC as sole owner of Veriff OÜ, with a 100.00% share, since 18 October 2023."
+scope = "Veriff OÜ"
+entity_id = "98450089E7FA1CRADC33"
+source_url = "https://ariregister.rik.ee/eng/company/12932944"
+source_type = "government"
+retrieved = 2026-12-28
+confidence = "high"
+
+[[facts]]
+field = "ultimate_parent"
+value = "Veriff Inc"
+statement = "GLEIF names no parent for VERIFF INC: the company reports the exception NO_KNOWN_PERSON for its ultimate parent."
+scope = "Veriff OÜ"
+entity_id = "98450089E7FA1CRADC33"
+note = "The register and GLEIF records are matched by name."
+source_url = "https://api.gleif.org/api/v1/lei-records/98450089E7FA1CRADC33/ultimate-parent-reporting-exception"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2026-11-15
+confidence = "high"
+
+[[facts]]
+field = "lei"
+value = "98450089E7FA1CRADC33"
+statement = "GLEIF lists LEI 98450089E7FA1CRADC33 for VERIFF INC, jurisdiction US-DE, registration status ISSUED."
+scope = "Veriff Inc"
+entity_id = "98450089E7FA1CRADC33"
+source_url = "https://api.gleif.org/api/v1/lei-records/98450089E7FA1CRADC33"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2026-11-15
+confidence = "high"
+
+[[facts]]
+field = "country_incorporation"
+value = "US"
+statement = "VERIFF INC is registered in jurisdiction US-DE per its GLEIF record."
+scope = "Veriff Inc"
+entity_id = "98450089E7FA1CRADC33"
+source_url = "https://api.gleif.org/api/v1/lei-records/98450089E7FA1CRADC33"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2026-11-15
+confidence = "high"

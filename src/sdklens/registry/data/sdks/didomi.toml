@@ -72,3 +72,28 @@ source_type = "lei_registry"
 retrieved = 2026-12-02
 as_of = 2026-11-07
 confidence = "high"
+
+[[facts]]
+field = "parent"
+value = "Marlin Equity Partners"
+statement = "Marlin Equity Partners announced on April 22, 2025 that it had completed a majority growth investment in Didomi."
+scope = "Didomi SAS"
+entity_id = "marlin-equity-partners"
+note = "An investment firm's name; the fund or company that holds the shares is not named."
+source_url = "https://www.marlinequity.com/news/marlin-makes-simultaneous-growth-investments-in-didomi-and-addingwell/"
+source_type = "vendor_site"
+retrieved = 2026-12-28
+as_of = 2025-04-22
+confidence = "medium"
+
+[[facts]]
+field = "country_hq"
+value = "US"
+statement = "Marlin Equity Partners says it is headquartered in Los Angeles, California."
+scope = "Marlin Equity Partners"
+entity_id = "marlin-equity-partners"
+source_url = "https://www.marlinequity.com/news/marlin-portfolio-company-didomi-acquires-sourcepoint/"
+source_type = "vendor_site"
+retrieved = 2026-12-28
+as_of = 2025-07-08
+confidence = "medium"

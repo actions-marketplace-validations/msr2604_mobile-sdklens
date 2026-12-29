@@ -47,14 +47,14 @@ def test_statuses_and_summary() -> None:
     assert sdks["jpush"]["status"] == "listed"
     assert sdks["yandex_mobile_ads"]["status"] == "listed"
     # Pushwoosh: the RU facts are 2022 news (low confidence): shown, never counted.
-    assert sdks["chartboost"]["status"] == "parent_unknown"
+    assert sdks["chartboost"]["status"] == "not_listed"
     assert sdks["chartboost"]["sources_disagree"] is True
     assert sdks["google_mobile_ads"]["status"] == "not_listed"
     assert data["summary"] == {
         "listed": 2,
         "review": 0,
-        "not_listed": 1,
-        "parent_unknown": 1,
+        "not_listed": 2,
+        "parent_unknown": 0,
         "owner_unknown": 0,
         "sources_disagree": 1,
         "possible": 0,
@@ -65,6 +65,12 @@ def test_statuses_and_summary() -> None:
         "stakes": 2,
     }
     assert set(STATUSES) <= set(data["summary"])
+
+
+def test_no_recorded_parent_is_parent_unknown() -> None:
+    data = build_data(scan_result(["sentry"]), context())  # GLEIF: NON_PUBLIC
+    assert _sdks(data)["sentry"]["status"] == "parent_unknown"
+    assert (data["summary"]["parent_unknown"], data["summary"]["not_listed"]) == (1, 0)
 
 
 def test_news_and_low_facts_never_set_the_status() -> None:

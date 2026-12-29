@@ -114,3 +114,15 @@ source_type = "lei_registry"
 retrieved = 2026-12-01
 as_of = 2026-10-16
 confidence = "high"
+
+[[facts]]
+field = "ultimate_parent"
+value = "Amazon.com, Inc."
+statement = "The Amazon Publisher Services Privacy Notice, issued by A9.com, Inc., says the company is a subsidiary of Amazon.com, Inc."
+scope = "A9.com LLC"
+entity_id = "ZXTILKJKG63JELOEG630"
+note = "The notice names A9.com, Inc.; the SDK's agreement names A9.com LLC. They are taken to be the same company under an older and a newer legal form; no source says so outright."
+source_url = "https://aps.amazon.com/aps/privacy-policy/"
+source_type = "vendor_site"
+retrieved = 2026-12-28
+confidence = "medium"

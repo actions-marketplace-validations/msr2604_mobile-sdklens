@@ -169,3 +169,27 @@ source_type = "lei_registry"
 retrieved = 2026-12-02
 as_of = 2026-11-17
 confidence = "high"
+
+[[facts]]
+field = "parent"
+value = "OneTrust LLC"
+statement = "OneTrust Technology Limited says in its FY25 modern slavery statement that it operates as a subsidiary of OneTrust LLC in Atlanta, Georgia."
+scope = "OneTrust Technology Ltd."
+entity_id = "onetrust-llc"
+source_url = "https://www.onetrust.com/legal/fy25-modern-slavery-statement.pdf"
+source_type = "vendor_site"
+retrieved = 2026-12-28
+as_of = 2025-03-27
+confidence = "medium"
+
+[[facts]]
+field = "country_hq"
+value = "US"
+statement = "OneTrust Technology Limited's FY25 modern slavery statement places OneTrust LLC in Atlanta, Georgia."
+scope = "OneTrust LLC"
+entity_id = "onetrust-llc"
+source_url = "https://www.onetrust.com/legal/fy25-modern-slavery-statement.pdf"
+source_type = "vendor_site"
+retrieved = 2026-12-28
+as_of = 2025-03-27
+confidence = "medium"

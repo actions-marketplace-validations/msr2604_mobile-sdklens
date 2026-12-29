@@ -119,7 +119,7 @@ def test_executive_summary_and_next_steps() -> None:
     assert "- **SDKs:** 4 from the registry: 4 found, 0 possible" in summary
     assert "By category: ads 2, crash 1, push 1" in summary
     assert "1 with a country on a chosen list" in summary
-    assert "2 parent not recorded" in summary
+    assert "1 parent not recorded" in summary
     assert "sources disagree for 1" in summary
     assert "(unknown, not zero)" not in summary  # AdMob has documented settings
     assert "- **Unreadable parts:** none." in summary

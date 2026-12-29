@@ -41,3 +41,50 @@ source_url = "https://embrace.io/docs/privacy-policy/"
 source_type = "vendor_site"
 retrieved = 2026-12-01
 confidence = "medium"
+
+[[facts]]
+field = "parent"
+value = "Palo Alto Networks, Inc."
+statement = "Palo Alto Networks' press release of 21 July 2026, as later updated, says it closed its acquisition of Embrace on 27 August 2026."
+scope = "Embrace Mobile, Inc."
+entity_id = "549300QXR2YVZV231H43"
+source_url = "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-extend-leading-observability-platform-with-innovative-digital-experience-monitoring"
+source_type = "vendor_site"
+retrieved = 2026-12-28
+as_of = 2026-08-27
+confidence = "medium"
+
+[[facts]]
+field = "lei"
+value = "549300QXR2YVZV231H43"
+statement = "GLEIF lists LEI 549300QXR2YVZV231H43 for PALO ALTO NETWORKS, INC., jurisdiction US-DE, registration status ISSUED."
+scope = "Palo Alto Networks, Inc."
+entity_id = "549300QXR2YVZV231H43"
+source_url = "https://api.gleif.org/api/v1/lei-records/549300QXR2YVZV231H43"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2026-05-21
+confidence = "high"
+
+[[facts]]
+field = "country_incorporation"
+value = "US"
+statement = "PALO ALTO NETWORKS, INC. is registered in jurisdiction US-DE per its GLEIF record."
+scope = "Palo Alto Networks, Inc."
+entity_id = "549300QXR2YVZV231H43"
+source_url = "https://api.gleif.org/api/v1/lei-records/549300QXR2YVZV231H43"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2026-05-21
+confidence = "high"
+
+[[facts]]
+field = "country_hq"
+value = "US"
+statement = "Palo Alto Networks' locations page gives its corporate headquarters in Santa Clara, California."
+scope = "Palo Alto Networks, Inc."
+entity_id = "549300QXR2YVZV231H43"
+source_url = "https://www.paloaltonetworks.com/about-us/locations"
+source_type = "vendor_site"
+retrieved = 2026-12-28
+confidence = "medium"

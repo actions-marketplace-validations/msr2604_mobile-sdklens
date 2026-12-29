@@ -85,3 +85,31 @@ source_type = "lei_registry"
 retrieved = 2026-12-02
 as_of = 2026-05-05
 confidence = "high"
+
+[[facts]]
+field = "parent"
+value = "Alchemer LLC"
+statement = "GLEIF reports Alchemer LLC (LEI 254900MN78GHBG1AOA69) as the direct accounting-consolidation parent of ALCHEMER INC., formerly Apptentive Inc."
+scope = "Apptentive, Inc."
+entity_id = "254900MN78GHBG1AOA69"
+control_type = "unknown"
+note = "GLEIF parent relationships are accounting-consolidation links; they do not state a percentage. The owner's legal name has been ALCHEMER INC. since 2023-02-24 per GLEIF."
+source_url = "https://api.gleif.org/api/v1/lei-records/2549001BBTSTFFAGP855/direct-parent-relationship"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2026-06-05
+confidence = "high"
+
+[[facts]]
+field = "ultimate_parent"
+value = "Alchemer LLC"
+statement = "GLEIF reports Alchemer LLC (LEI 254900MN78GHBG1AOA69) as the ultimate accounting-consolidation parent of ALCHEMER INC., formerly Apptentive Inc."
+scope = "Apptentive, Inc."
+entity_id = "254900MN78GHBG1AOA69"
+control_type = "unknown"
+note = "GLEIF parent relationships are accounting-consolidation links; they do not state a percentage. The owner's legal name has been ALCHEMER INC. since 2023-02-24 per GLEIF."
+source_url = "https://api.gleif.org/api/v1/lei-records/2549001BBTSTFFAGP855/ultimate-parent-relationship"
+source_type = "lei_registry"
+retrieved = 2026-12-28
+as_of = 2026-06-05
+confidence = "high"
