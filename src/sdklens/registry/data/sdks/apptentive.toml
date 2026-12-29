@@ -3,11 +3,15 @@ name = "Apptentive SDK (Alchemer Mobile)"
 category = "other"
 platforms = ["android", "ios"]
 
-# Signals checked 2026-12-02 against: com.apptentive:apptentive-android 5.8.4 (Maven Central); pod ApptentiveKit 7.4.0
+# Signals checked 2026-12-02 against: com.apptentive:apptentive-android 5.8.4 (Maven Central); pod ApptentiveKit 7.4.0; 2026-12-25: com.apptentive:apptentive-kit-android 7.4.0 (Maven Central)
 [signals]
-android_packages = ["com.apptentive.android"]
+android_packages = ["com.apptentive.android", "apptentive.com.android"]
 ios_frameworks = ["ApptentiveKit"]
-lockfile_names = ["maven:com.apptentive:apptentive-android", "pod:ApptentiveKit"]
+lockfile_names = [
+    "maven:com.apptentive:apptentive-android",
+    "maven:com.apptentive:apptentive-kit-android",
+    "pod:ApptentiveKit",
+]
 
 # Owner facts: one checkable statement each, with its source and the day it was read.
 # See "How we state ownership" in registry/README.md (repository root).

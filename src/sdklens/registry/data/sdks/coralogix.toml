@@ -1,0 +1,57 @@
+id = "coralogix"
+name = "Coralogix RUM SDK"
+category = "analytics"
+platforms = ["android", "ios"]
+
+# Signals checked 2026-12-25 against: com.coralogix:android-sdk 2.30.4 (Maven Central); pod Coralogix 2.25.0
+[signals]
+android_packages = ["com.coralogix.android.sdk"]
+ios_frameworks = ["Coralogix"]
+lockfile_names = ["maven:com.coralogix:android-sdk", "pod:Coralogix"]
+
+# Owner facts: one checkable statement each, with its source and the day it was read.
+# See "How we state ownership" in registry/README.md (repository root).
+
+[[facts]]
+field = "owner"
+value = "Coralogix Ltd."
+statement = "The Coralogix Master Subscription Terms are between the customer and Coralogix Ltd. or any of its affiliates."
+entity_id = "coralogix-ltd"
+note = "The website footer names Coralogix Inc., which the privacy policy calls Coralogix's US entity."
+source_url = "https://coralogix.com/legal/terms-conditions/"
+source_type = "vendor_site"
+retrieved = 2026-12-25
+confidence = "medium"
+
+[[facts]]
+field = "country_incorporation"
+value = "IL"
+statement = "The Coralogix Master Subscription Terms say Coralogix Ltd. is incorporated under the laws of Israel."
+scope = "Coralogix Ltd."
+entity_id = "coralogix-ltd"
+source_url = "https://coralogix.com/legal/terms-conditions/"
+source_type = "vendor_site"
+retrieved = 2026-12-25
+confidence = "medium"
+
+[[facts]]
+field = "country_hq"
+value = "IL"
+statement = "The Coralogix Master Subscription Terms give the principal place of business of Coralogix Ltd. as Ramat Gan, Israel."
+scope = "Coralogix Ltd."
+entity_id = "coralogix-ltd"
+source_url = "https://coralogix.com/legal/terms-conditions/"
+source_type = "vendor_site"
+retrieved = 2026-12-25
+confidence = "medium"
+
+[[facts]]
+field = "lei"
+value = "not found"
+statement = "A GLEIF search for the legal name 'Coralogix' on 2026-12-25 returned no record for Coralogix Ltd."
+scope = "Coralogix Ltd."
+entity_id = "coralogix-ltd"
+source_url = "https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Coralogix"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+confidence = "medium"

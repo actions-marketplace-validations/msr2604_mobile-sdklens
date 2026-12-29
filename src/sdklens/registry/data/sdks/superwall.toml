@@ -1,0 +1,35 @@
+id = "superwall"
+name = "Superwall SDK"
+category = "payments"
+platforms = ["android", "ios"]
+
+# Signals checked 2026-12-25 against: com.superwall.sdk:superwall-android 2.12.0 (Maven Central); pod SuperwallKit 4.18.3
+[signals]
+android_packages = ["com.superwall.sdk"]
+ios_frameworks = ["SuperwallKit"]
+lockfile_names = ["maven:com.superwall.sdk:superwall-android", "pod:SuperwallKit"]
+
+# Owner facts: one checkable statement each, with its source and the day it was read.
+# See "How we state ownership" in registry/README.md (repository root).
+
+[[facts]]
+field = "owner"
+value = "Nest 22, Inc."
+statement = "Superwall's Privacy Policy says 'Superwall' means Nest 22, Inc."
+entity_id = "nest-22-inc"
+note = "Superwall's data processing agreement gives a mailing address in Claymont, Delaware. It does not state where the company is registered, so no country fact is recorded."
+source_url = "https://superwall.com/legal/privacy-policy"
+source_type = "vendor_site"
+retrieved = 2026-12-25
+confidence = "medium"
+
+[[facts]]
+field = "lei"
+value = "not found"
+statement = "A GLEIF search for the legal name 'Nest 22' on 2026-12-25 returned no record for Nest 22, Inc."
+scope = "Nest 22, Inc."
+entity_id = "nest-22-inc"
+source_url = "https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Nest%2022"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+confidence = "medium"

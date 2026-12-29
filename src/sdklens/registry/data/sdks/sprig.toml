@@ -1,0 +1,46 @@
+id = "sprig"
+name = "Sprig SDK (formerly UserLeap)"
+category = "analytics"
+platforms = ["android", "ios"]
+
+# Signals checked 2026-12-25 against: com.userleap:userleap-android-sdk 2.31.0 (Maven Central); pod UserLeapKit 4.36.6
+[signals]
+android_packages = ["com.userleap"]
+android_manifest = ["com.userleap.internal.ui.SystemIntentActivity"]
+ios_frameworks = ["UserLeapKit"]
+lockfile_names = ["maven:com.userleap:userleap-android-sdk", "pod:UserLeapKit"]
+
+# Owner facts: one checkable statement each, with its source and the day it was read.
+# See "How we state ownership" in registry/README.md (repository root).
+
+[[facts]]
+field = "owner"
+value = "Sprig Technologies, Inc."
+statement = "Sprig's Privacy Notice says 'Sprig' means Sprig Technologies, Inc."
+entity_id = "sprig-technologies-inc"
+source_url = "https://sprig.com/privacy-policy"
+source_type = "vendor_site"
+retrieved = 2026-12-25
+confidence = "medium"
+
+[[facts]]
+field = "country_hq"
+value = "US"
+statement = "Sprig's Privacy Notice gives the contact address of Sprig Technologies, Inc. as 71 Stevenson Street, San Francisco, CA."
+scope = "Sprig Technologies, Inc."
+entity_id = "sprig-technologies-inc"
+source_url = "https://sprig.com/privacy-policy"
+source_type = "vendor_site"
+retrieved = 2026-12-25
+confidence = "medium"
+
+[[facts]]
+field = "lei"
+value = "not found"
+statement = "A GLEIF search for the legal name 'Sprig Technologies' on 2026-12-25 returned no record for Sprig Technologies, Inc."
+scope = "Sprig Technologies, Inc."
+entity_id = "sprig-technologies-inc"
+source_url = "https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Sprig%20Technologies"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+confidence = "medium"

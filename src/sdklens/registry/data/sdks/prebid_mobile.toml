@@ -1,0 +1,40 @@
+id = "prebid_mobile"
+name = "Prebid Mobile SDK"
+category = "ads"
+platforms = ["android", "ios"]
+
+# Signals checked 2026-12-25 against: org.prebid:prebid-mobile-sdk-core 3.5.0 (Maven Central); pod PrebidMobile 3.4.1
+[signals]
+android_packages = ["org.prebid.mobile"]
+android_manifest = ["org.prebid.mobile.rendering.views.browser.AdBrowserActivity"]
+ios_frameworks = ["PrebidMobile"]
+lockfile_names = [
+    "maven:org.prebid:prebid-mobile-sdk",
+    "maven:org.prebid:prebid-mobile-sdk-core",
+    "pod:PrebidMobile",
+]
+
+# Owner facts: one checkable statement each, with its source and the day it was read.
+# See "How we state ownership" in registry/README.md (repository root).
+
+[[facts]]
+field = "owner"
+value = "Prebid.org, Inc."
+statement = "The PrebidMobile podspec names Prebid.org, Inc. as the author of the SDK."
+entity_id = "prebid-org-inc"
+note = "Prebid describes Prebid Mobile as an open-source library. No source read gives the country Prebid.org, Inc. is registered in."
+source_url = "https://cdn.cocoapods.org/Specs/f/8/6/PrebidMobile/3.4.1/PrebidMobile.podspec.json"
+source_type = "vendor_site"
+retrieved = 2026-12-25
+confidence = "medium"
+
+[[facts]]
+field = "lei"
+value = "not found"
+statement = "A GLEIF search for the legal name 'Prebid.org' on 2026-12-25 returned no record for Prebid.org, Inc."
+scope = "Prebid.org, Inc."
+entity_id = "prebid-org-inc"
+source_url = "https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Prebid.org"
+source_type = "lei_registry"
+retrieved = 2026-12-25
+confidence = "medium"

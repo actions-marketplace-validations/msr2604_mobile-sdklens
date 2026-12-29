@@ -4,7 +4,8 @@ category = "ads"
 platforms = ["android", "ios"]
 
 [signals]
-android_packages = ["com.unity3d.ads", "com.unity3d.services"]
+# gatewayprotocol.v1: checked 2026-12-25 in com.unity3d.ads:unity-ads 4.22.0 (Maven Central)
+android_packages = ["com.unity3d.ads", "com.unity3d.services", "gatewayprotocol.v1"]
 ios_frameworks = ["UnityAds"]
 ios_bundles = ["UnityAdsResources.bundle"]
 ios_objc_prefixes = ["UnityAds", "UADS", "USRV", "UANA"]

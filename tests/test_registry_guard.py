@@ -170,3 +170,55 @@ def test_ios_app_with_only_common_libraries_has_no_findings(
         files[f"Frameworks/{name}.framework/Info.plist"] = framework_info(bundle_id, "1.0.0", name)
         files[f"Frameworks/{name}.framework/{name}"] = macho(classnames=[classname])
     assert _findings(capsys, write_ipa(tmp_path / "plain.ipa", files)) == []
+
+
+# Packages read on 2026-12-25 in the vendors' published libraries (Samsung Pay: in its SDK guide).
+# The class at the end of each name is only an example. Each must be found under its own SDK, not
+# under a neighbour with a shorter prefix.
+PUBLISHED_CLASSES = [
+    ("amazon_appstore", "com.amazon.device.iap.PurchasingService"),
+    ("aws_sdk", "com.amazonaws.auth.AWSCredentials"),
+    ("aws_sdk", "software.amazon.awssdk.awscore.AwsClient"),
+    ("amazon_pinpoint", "com.amazonaws.services.pinpoint.AmazonPinpointClient"),
+    ("brightcove", "com.brightcove.player.view.BrightcovePlayer"),
+    ("button", "com.usebutton.sdk.Button"),
+    ("button", "com.usebutton.merchant.ButtonMerchant"),
+    ("coralogix", "com.coralogix.android.sdk.CoralogixRum"),
+    ("microsoft_msal", "com.microsoft.identity.client.PublicClientApplication"),
+    ("prebid_mobile", "org.prebid.mobile.PrebidMobile"),
+    ("pubnub", "com.pubnub.api.PubNub"),
+    ("samsung_pay", "com.samsung.android.sdk.samsungpay.v2.SamsungPay"),
+    ("spotify", "com.spotify.sdk.android.auth.AuthorizationClient"),
+    ("sprig", "com.userleap.Sprig"),
+    ("superwall", "com.superwall.sdk.Superwall"),
+    ("yubikit", "com.yubico.yubikit.android.YubiKitManager"),
+    ("zoom", "us.zoom.sdk.ZoomSDK"),
+    ("zoom", "com.zipow.videobox.JoinByURLActivity"),
+    ("apptentive", "apptentive.com.android.feedback.Apptentive"),
+    ("facebook_sdk", "com.facebook.internal.FacebookInitProvider"),
+    ("facebook_sdk", "com.facebook.bolts.Task"),
+    ("intercom", "com.intercom.twig.Twig"),
+    ("pangle", "com.bykv.vk.openvk.TTVfSdk"),
+    ("pangle", "com.pgl.ssdk.ces.a"),
+    ("rudderstack", "com.rudderstack.sdk.kotlin.android.Analytics"),
+    ("unity_ads", "gatewayprotocol.v1.AdRequestOuterClass"),
+    ("zendesk", "com.zendesk.logger.Logger"),
+]
+
+
+@pytest.mark.parametrize(("sdk_id", "class_name"), PUBLISHED_CLASSES)
+def test_published_class_is_found_under_its_own_sdk(
+    sdk_id: str, class_name: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    app = apk(tmp_path / "app.apk", manifest_tree(), {"classes.dex": dex([class_name])})
+    assert main(["scan", str(app), "--format", "json"]) == 0
+    findings = json.loads(capsys.readouterr().out)["findings"]
+    assert [(f["sdk_id"], f["confidence"]) for f in findings] == [(sdk_id, "medium")]
+
+
+@pytest.mark.parametrize("name", ["com.facebook.react.ReactActivity", "com.facebook.common.A"])
+def test_facebook_open_source_libraries_are_not_the_facebook_sdk(
+    name: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    app = apk(tmp_path / "app.apk", manifest_tree(), {"classes.dex": dex([name])})
+    assert _findings(capsys, app) == []

@@ -19,7 +19,15 @@ platforms = ["android", "ios"]
 #   and Ads-CN 7.9.0.5 (BUAdSDK.xcframework, CSJMediation.xcframework, CSJAdSDK.bundle),
 #   https://trunk.cocoapods.org/api/v1/pods/Ads-Global and https://trunk.cocoapods.org/api/v1/pods/Ads-CN
 [signals]
-android_packages = ["com.bytedance.sdk.openadsdk"]
+# The last four: checked 2026-12-25 in com.pangle.global:ads-sdk 6.5.1.2 and :pag-sdk 8.5.0.4
+# (artifact.bytedance.com)
+android_packages = [
+    "com.bytedance.sdk.openadsdk",
+    "com.bytedance.adsdk",
+    "com.bytedance.pag",
+    "com.bykv.vk.openvk",
+    "com.pgl.ssdk",
+]
 ios_frameworks = ["PAGAdSDK", "BUAdSDK", "CSJMediation"]
 ios_bundles = ["PAGAdSDK.bundle", "CSJAdSDK.bundle"]
 lockfile_names = [
