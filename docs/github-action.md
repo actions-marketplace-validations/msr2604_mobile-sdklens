@@ -51,7 +51,7 @@ jobs:
           persist-credentials: false
       # ... build your app here, for example:
       # - run: ./gradlew assembleRelease
-      - uses: msr2604/mobile-sdklens@<commit-sha>   # no release tag yet: use a full commit SHA
+      - uses: msr2604/mobile-sdklens@859cba2e124d15cdeee9e7a5dc8d140449958341  # v0.1.1
         with:
           path: app/build/outputs/apk/release/app-release.apk
 ```
@@ -115,7 +115,7 @@ SHA so a new release never changes your results without a pull request.
 sdklens is a plain command-line tool. In any CI:
 
 ```sh
-python -m pip install sdklens            # after the first release; until then, from a clone: pip install .
+python -m pip install sdklens
 sdklens scan path/to/app.apk --format json,markdown,sarif -o sdklens
 # writes sdklens.json, sdklens.md and sdklens.sarif
 ```

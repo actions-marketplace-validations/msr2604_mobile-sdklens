@@ -24,7 +24,7 @@ and more. sdklens reads an Android or iOS app and tells you:
 
 ## 🚀 Try it
 
-Needs Python 3.12 or newer. There is no PyPI release yet, so install from this repository:
+Needs Python 3.12 or newer:
 
 ```sh
 python3 -m pip install sdklens
@@ -32,6 +32,17 @@ sdklens scan app.apk --format markdown -o report.md
 ```
 
 Then open `report.md`. More in the [60-second quickstart](docs/quickstart.md).
+
+To scan every build on GitHub, add the action after your build step:
+
+```yaml
+      - uses: msr2604/mobile-sdklens@859cba2e124d15cdeee9e7a5dc8d140449958341  # v0.1.1
+        with:
+          path: app/build/outputs/apk/release/app-release.apk
+```
+
+The job needs `security-events: write` to upload the results to code scanning. The full
+workflow and all inputs are in [Using sdklens in CI](docs/github-action.md).
 
 ## 📄 What you get
 
