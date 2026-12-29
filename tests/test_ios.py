@@ -396,7 +396,7 @@ def test_resource_bundle_naming_conventions(tmp_path: Path) -> None:
         ("Kit_.bundle", True),
         ("MyKit_Other.bundle", False),
     ]:
-        files = {"Info.plist": plist(info()), f"{name}/a.png": b"x"}
+        files = {"Info.plist": plist(info()), "Example": macho(), f"{name}/a.png": b"x"}
         result = scan(write_app(tmp_path / f"{name}.app", files), registry)
         assert bool(result.findings) is matched, name
 
@@ -408,6 +408,35 @@ def test_missing_info_plist_is_unreadable(tmp_path: Path) -> None:
     ipa = write_ipa(tmp_path / "x.ipa", {"Example": macho()})
     with pytest.raises(UnreadableInputError):
         extract(ipa)
+
+
+def test_names_written_by_macos_zip_tools(tmp_path: Path) -> None:
+    """ditto writes UTF-8 names without marking them as UTF-8, and "._" files beside others."""
+    files = {
+        "Info.plist": plist(info()),
+        "Example": macho(classnames=["GADView"]),
+        "Frameworks/Café.framework/Café": macho(),
+        "Frameworks/Café.framework/Info.plist": plist({"CFBundleIdentifier": "com.vendor.cafe"}),
+    }
+    ipa = tmp_path / "x.ipa"
+    with zipfile.ZipFile(ipa, "w") as zf:
+        zf.writestr("Payload/._Exámple.app", b"attributes")
+        for name, data in files.items():
+            zf.writestr(f"Payload/Exámple.app/{name}", data)
+    # Clear the "this name is UTF-8" flag that zipfile sets, in both headers of every entry.
+    raw = bytearray(ipa.read_bytes())
+    for signature, flags_high in ((b"PK\x03\x04", 7), (b"PK\x01\x02", 9)):
+        at = raw.find(signature)
+        while at != -1:
+            raw[at + flags_high] &= ~0x08
+            at = raw.find(signature, at + 4)
+    ipa.write_bytes(raw)
+    with zipfile.ZipFile(ipa) as zf:
+        assert not any("Café" in n for n in zf.namelist())
+    app = extract(ipa)
+    assert any(s.value == "Café" for s in app.signals)
+    folder = extract(write_app(tmp_path / "Example.app", files))
+    assert {s.value for s in folder.signals} == {s.value for s in app.signals}
 
 
 def test_not_a_zip(tmp_path: Path) -> None:

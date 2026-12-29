@@ -121,10 +121,10 @@ def string_pool_problem(data: bytes) -> str | None:
     """Why a binary manifest's string pool cannot be what a build tool wrote, else None.
 
     A string pool's header and its table of string offsets lie inside the pool's own chunk.
-    The reader this module uses (readytoship's `read_string_pool`) checks the declared string
-    count against the whole file only, so a manifest packed with tiny chunks marked as string
-    pools, each claiming millions of strings, makes it build millions of numbers per chunk: a
-    130 KB app then costs gigabytes and minutes. Call this first, and refuse such a manifest.
+    A manifest packed with tiny chunks marked as string pools, each claiming millions of
+    strings, could make a reader build millions of numbers per chunk: a 130 KB app then costs
+    gigabytes and minutes. readytoship 0.9 refuses such a pool too, but reads the ones before
+    it. Call this first, and refuse such a manifest.
     The walk over the chunks is the one the reader does."""
     try:
         kind, pos, size = struct.unpack_from("<HHI", data, 0)
@@ -148,8 +148,8 @@ def string_pool_problem(data: bytes) -> str | None:
 def shadowed_attributes(data: bytes) -> list[str]:
     """The names of attributes that an element of a binary manifest has twice: once with a
     resource id (android:name) and once without (a plain name="..."). Android reads manifest
-    attributes by resource id, so it ignores the plain one; the parsed tree keys attributes by
-    name and keeps whichever comes last. Such a manifest is not what a build tool writes."""
+    attributes by resource id, so it ignores the plain one, and so does the parsed tree when
+    readytoship knows the id. Such a manifest is not what a build tool writes."""
     names: set[str] = set()
     strings: list[str] = []
     ids: tuple[int, ...] = ()

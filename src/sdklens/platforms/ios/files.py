@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import IO
 
 from sdklens.core import FILE_ERRORS, inflates_too_much
+from sdklens.platforms._rts import app_entries, same_name
 from sdklens.platforms.ios.macho import ByteSource, MachOError
 
 ZIP_ERRORS = FILE_ERRORS
@@ -34,17 +35,18 @@ class FolderFiles:
     def __init__(self, root: Path) -> None:
         self.root = root
         resolved = root.resolve()
-        names = set()
+        paths = {}
         for p in root.rglob("*"):
             # A symbolic link is followed only when its target is inside the .app too.
             if p.is_file() and p.resolve().is_relative_to(resolved):
-                names.add(p.relative_to(root).as_posix())
-        self.names = frozenset(names)
+                paths[same_name(p.relative_to(root).as_posix())] = p
+        self.paths = paths
+        self.names = frozenset(paths)
 
     def _path(self, name: str) -> Path:
         if name not in self.names:
             raise FileNotFoundError(name)
-        return self.root / name
+        return self.paths[name]
 
     def size(self, name: str) -> int:
         return self._path(name).stat().st_size
@@ -70,25 +72,12 @@ class FolderFiles:
 
 
 class ZipFiles:
-    def __init__(self, zf: zipfile.ZipFile) -> None:
+    def __init__(self, path: Path, zf: zipfile.ZipFile) -> None:
         self.zf = zf
-        listing = [i for i in zf.infolist() if not i.is_dir() and not inflates_too_much(i)]
-        roots = {
-            "/".join(i.filename.split("/")[:2]) + "/"
-            for i in listing
-            if i.filename.startswith("Payload/") and i.filename.split("/")[1].endswith(".app")
-        }
-        if not roots:  # some build scripts zip the .app without the Payload folder
-            roots = {
-                i.filename.split("/")[0] + "/"
-                for i in listing
-                if i.filename.split("/")[0].endswith(".app")
-            }
-        self.root = sorted(roots)[0] if len(roots) == 1 else ""
         self.infos = {
-            i.filename[len(self.root) :]: i
-            for i in listing
-            if self.root and i.filename.startswith(self.root)
+            name: info
+            for name, info in app_entries(path, zf).items()
+            if not inflates_too_much(info)
         }
         self.names = frozenset(self.infos)
 
@@ -129,4 +118,4 @@ def open_app(path: Path) -> Iterator[AppFiles]:
         yield FolderFiles(path)
         return
     with zipfile.ZipFile(path) as zf:
-        yield ZipFiles(zf)
+        yield ZipFiles(path, zf)
