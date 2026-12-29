@@ -255,24 +255,32 @@ def _bomb_entry(zf: zipfile.ZipFile, name: str, mib: int) -> None:
 def test_ipa_bomb_entry_is_skipped_not_inflated(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    files = kids_game()
-    main_binary = files.pop("KidsGame")
     ipa = tmp_path / "bomb.ipa"
     with zipfile.ZipFile(ipa, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for name, data in files.items():
+        for name, data in kids_game().items():
             zf.writestr(f"Payload/KidsGame.app/{name}", data)
-        entry = zipfile.ZipInfo("Payload/KidsGame.app/KidsGame")
-        entry.compress_type = zipfile.ZIP_DEFLATED
-        with zf.open(entry, "w", force_zip64=True) as f:
-            f.write(main_binary)
-            for _ in range(64):
-                f.write(b"\0" * (1 << 20))
+        _bomb_entry(zf, "Payload/KidsGame.app/Frameworks/Extra.framework/Extra", 64)
     with budget(2.0):
         assert main(["scan", str(ipa), "--format", "json"]) == 0
     doc = json.loads(capsys.readouterr().out)
     # Like an APK: the entry is skipped and listed, the rest of the app is still read.
     assert any("zip bomb" in u for u in doc["unreadable"])
     assert doc["findings"]
+
+
+def test_ipa_whose_main_executable_is_a_bomb_is_refused(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    files = kids_game()
+    del files["KidsGame"]
+    ipa = tmp_path / "bomb.ipa"
+    with zipfile.ZipFile(ipa, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for name, data in files.items():
+            zf.writestr(f"Payload/KidsGame.app/{name}", data)
+        _bomb_entry(zf, "Payload/KidsGame.app/KidsGame", 64)
+    with budget(2.0):
+        assert main(["scan", str(ipa), "--format", "json"]) == 3
+    assert "zip bomb" in capsys.readouterr().err
 
 
 def test_ipa_over_the_binary_cap_is_refused(
