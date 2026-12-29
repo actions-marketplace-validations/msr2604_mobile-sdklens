@@ -9,6 +9,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from sdklens.platforms._rts import axml as rts_axml
+
 # --- DEX --------------------------------------------------------------------------------------
 
 
@@ -119,9 +121,25 @@ def manifest_tree(
     return El("manifest", root_attrs, children)
 
 
+# The resource ids aapt2 writes for android: attributes, by which Android finds them. "package"
+# and "split" have none: aapt2 writes those as plain names.
+ATTR_IDS = {name: res_id for res_id, name in rts_axml.ANDROID_ATTR_IDS.items()} | {
+    "authorities": 0x01010018,
+    "resource": 0x01010025,
+    "versionCode": 0x0101021B,
+    "splitTypes": 0x0101064F,
+}
+
+
 def axml(root: El) -> bytes:
-    """Android binary XML for the tree (string pool in UTF-8, no resource map)."""
-    strings: list[str] = []
+    """Android binary XML for the tree (string pool in UTF-8). Like aapt2, the names of
+    attributes with a resource id come first in the pool, and the resource map gives their ids."""
+
+    def keys(el: El) -> set[str]:
+        return set(el.attrs).union(*(keys(child) for child in el.children))
+
+    strings = sorted(keys(root) & ATTR_IDS.keys(), key=ATTR_IDS.__getitem__)
+    ids = [ATTR_IDS[name] for name in strings]
 
     def index(text: str) -> int:
         if text not in strings:
@@ -168,7 +186,8 @@ def axml(root: El) -> bytes:
         "<HHIIIIII", 0x0001, pool_header, pool_size, len(strings), 0, 1 << 8, strings_start, 0
     )
     pool += b"".join(struct.pack("<I", o) for o in offsets) + bytes(blob)
-    body = pool + bytes(chunks)
+    res_map = struct.pack(f"<HHI{len(ids)}I", 0x0180, 8, 8 + 4 * len(ids), *ids)
+    body = pool + res_map + bytes(chunks)
     return struct.pack("<HHI", 0x0003, 8, 8 + len(body)) + body
 
 
@@ -186,6 +205,8 @@ def proto_xml(root: El) -> bytes:
         out = pb(3, el.tag.encode())
         for key, value in el.attrs.items():
             attr = pb(2, key.encode())
+            if key in ATTR_IDS:
+                attr += pb(5, ATTR_IDS[key])  # resource_id
             if isinstance(value, bool):
                 attr += pb(6, pb(7, pb(8, int(value))))  # Item.prim.boolean
             elif isinstance(value, int):

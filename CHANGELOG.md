@@ -27,6 +27,18 @@ Registry 2026.12.25 (268 SDKs, 2,049 facts).
 
 ### Changed
 
+- sdklens now uses readytoship 0.9.8 or later in the 0.9 line, instead of 0.6. On 16 real apps
+  (8 Android, 8 iOS) the reports did not change.
+- An `.ipa` whose main executable looks like a zip bomb is refused (exit `3`) and says so,
+  instead of being scanned without its main code.
+
+### Fixed
+
+- iOS: files with accented names, and the `._` files that macOS adds to an archive, no longer
+  confuse the scan.
+
+### Docs
+
 - Docs: the accuracy pages now say that 200 of the 254 SDKs have no test app (not 23), that the
   result after R8 came after a Facebook fix found by the same test, and that most of the gap to
   Exodus-style matching comes from four outdated signatures. All tables were measured again with
