@@ -215,9 +215,13 @@ def check_size(path: Path) -> dict[str, str]:
 
 
 def _load_without(path: Path, skipped: Mapping[str, str]) -> IosApp:
-    """readytoship's reading of the .ipa at `path`, without the `skipped` entries. If
-    readytoship's internals ever change, the app is refused as before."""
-    app = load_ipa_without(path, skipped)
+    """readytoship's reading of the .ipa at `path`, without the `skipped` entries. An app whose
+    main executable is one of them is refused, and so is any app if readytoship's internals
+    ever change."""
+    try:
+        app = load_ipa_without(path, skipped)
+    except LoadError as e:
+        raise UnreadableInputError(f"{e}. Left out: {'; '.join(skipped.values())}") from e
     if app is None:
         raise UnreadableInputError(f"{path.name}: {next(iter(skipped.values()))}")
     return app
